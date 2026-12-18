@@ -1,0 +1,10 @@
+# Local runtime and tooling state
+.venv/
+env.sh
+.cache/
+.task_tmp/
+state/
+exports/
+reports/
+__pycache__/
+*.py[cod]
