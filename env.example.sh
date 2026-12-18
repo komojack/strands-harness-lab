@@ -1,10 +1,9 @@
 # Copy to env.sh in the lab root, then: source ./env.sh
-export AWS_REGION=us-east-1
+export AWS_REGION=us-west-2
 export AWS_DEFAULT_REGION="$AWS_REGION"
-# Test Ergo first; explicitly choose a validated Nova profile if necessary.
-export BEDROCK_MODEL_ID=global.amazon.ergo-1.0
-# Alternative example: us.amazon.nova-pro-v1:0
-# With Nova also set MODEL_MAX_TOKENS to a supported value, for example 4096.
+# Default: Moonshot AI Kimi K3.1 Pro - Highspeed (US cross-region inference profile).
+export BEDROCK_MODEL_ID=us.moonshotai.kimi-k3.1
+# Adjust MODEL_MAX_TOKENS if you switch to a model with a different output limit.
 export MODEL_MAX_TOKENS=8192
 # Leave unset unless the chosen model accepts this parameter.
 export MODEL_TEMPERATURE=
