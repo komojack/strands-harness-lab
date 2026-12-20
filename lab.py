@@ -14,6 +14,23 @@ from common.runtime import ModelSettings, Trace, dump, save_strands_result
 from business import CASES, ROOT, Store, initialize, safe_name, set_policy, shared_path
 from agent_factory import build_agent, inventory
 
+def message_text(message) -> str:
+    """Return only the user-visible text blocks from a LangGraph message."""
+    content = message.content
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts = []
+        for block in content:
+            if isinstance(block, str):
+                parts.append(block)
+            elif isinstance(block, dict) and block.get('type') == 'text':
+                text = block.get('text')
+                if isinstance(text, str):
+                    parts.append(text)
+        return '\n'.join(parts)
+    return str(content)
+
 def metadata_path(store: Store, session: str) -> Path:
     return store.root / 'runs' / safe_name(session) / 'config.json'
 
@@ -82,7 +99,7 @@ def invoke_langgraph(store: Store, config: dict, prompt, *, resume=False):
             (folder / 'pending.json').write_text(dump(pending), encoding='utf-8')
             answer = 'WAITING_FOR_APPROVAL：' + dump(pending['proposal'])
         else:
-            answer = str(result['messages'][-1].content)
+            answer = message_text(result['messages'][-1])
             path = folder / 'pending.json'
             if path.exists():
                 pending = json.loads(path.read_text(encoding='utf-8'))
